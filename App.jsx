@@ -9,6 +9,12 @@ export default function App() {
 		dice.every((die) => die.isHeld) &&
 		dice.every((die) => die.value === dice[0].value);
 
+	const buttonRef = React.useRef(null);
+
+	React.useEffect(() => {
+		buttonRef.current.focus();
+	}, [gameWon]);
+
 	function generateAllNewDice() {
 		console.log("I'm active");
 		const allNewDice = [];
@@ -80,7 +86,7 @@ export default function App() {
 				<div className="dice-container">
 					{dieElements}
 				</div>
-				<button onClick={rollDice}>
+				<button ref={buttonRef} onClick={rollDice}>
 					{gameWon ? "New Game" : "Roll"}
 				</button>
 			</main>
